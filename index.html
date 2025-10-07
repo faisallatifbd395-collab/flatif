@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faisal Latif - Networking and Security Specialist</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary-color: #16a34a;
+      --secondary-color: #065f46;
+      --accent-color: #22c55e;
+      --dark-color: #052e1a;
+      --light-color: #f0fdf4;
+      --text-color: #064e3b;
+      --text-light: #065f46;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+      color: var(--text-color);
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      overflow-x: hidden;
+    }
+    a { color: var(--primary-color); text-decoration: none; transition: 0.25s ease; }
+    a:hover { color: var(--secondary-color); }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    .btn { display: inline-block; padding: 12px 22px; background: var(--primary-color); color: #fff; border-radius: 8px; border: 0; cursor: pointer; font-weight: 600; box-shadow: 0 4px 8px rgba(22, 163, 74, 0.25); transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn:hover { background: var(--secondary-color); transform: translateY(-2px); box-shadow: 0 10px 16px rgba(6, 95, 70, 0.25); }
+    .btn-outline { background: transparent; color: var(--primary-color); border: 2px solid var(--primary-color); }
+    .btn-outline:hover { background: var(--primary-color); color: #fff; }
+    .section { padding: 80px 0; }
+    .section-title { text-align: center; margin-bottom: 40px; }
+    .section-title h2 { font-size: 36px; color: var(--dark-color); position: relative; display: inline-block; }
+    .section-title h2::after { content: ""; position: absolute; left: 50%; transform: translateX(-50%); bottom: -10px; width: 60px; height: 4px; background: var(--primary-color); border-radius: 2px; }
+    .section-title p { color: var(--text-light); margin-top: 18px; max-width: 680px; margin-inline: auto; }
+
+    /* Header */
+    header { position: fixed; top: 0; left: 0; right: 0; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); box-shadow: 0 2px 10px rgba(0,0,0,0.08); z-index: 1000; }
+    .header-wrap { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; color: var(--dark-color); font-size: 20px; }
+    .logotype span { color: var(--primary-color); }
+    .brand-mark { width: 36px; height: 36px; }
+    .nav { display: flex; align-items: center; gap: 26px; }
+    .nav a { color: var(--dark-color); font-weight: 500; position: relative; padding-bottom: 4px; }
+    .nav a::after { content: ""; position: absolute; left: 0; bottom: 0; width: 0; height: 2px; background: var(--primary-color); transition: width 0.2s ease; }
+    .nav a:hover::after { width: 100%; }
+    .hamburger { display: none; cursor: pointer; }
+    .hamburger span { display: block; width: 26px; height: 3px; background: var(--dark-color); margin: 5px 0; transition: 0.2s; }
+
+    /* Hero */
+    .hero { padding: 150px 0 100px; background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f0fdf4"/><path d="M0 50 L100 50 M50 0 L50 100" stroke="%23bbf7d0" stroke-width="2"/></svg>'); background-size: 30px; position: relative; }
+    .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(34, 197, 94, 0.06), rgba(52, 211, 153, 0.12)); }
+    .hero-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+    .hero-text { width: 55%; }
+    .hero h1 { font-size: 46px; color: var(--dark-color); margin-bottom: 12px; line-height: 1.15; }
+    .tagline { font-size: 20px; color: var(--primary-color); font-weight: 700; margin-bottom: 14px; }
+    .hero p { color: var(--text-light); margin-bottom: 24px; }
+    .hero-visual { width: 45%; text-align: center; }
+    .hero-visual .tech-icon { font-size: 180px; color: var(--primary-color); opacity: 0.9; }
+
+    /* About */
+    .about p { color: var(--text-light); margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .chip { background: #dcfce7; color: var(--primary-color); padding: 8px 14px; border-radius: 999px; font-weight: 600; box-shadow: 0 1px 3px rgba(22, 163, 74, 0.14); }
+
+    /* Projects */
+    .projects { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); }
+    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 26px; }
+    .card { background: #fff; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 16px rgba(0,0,0,0.08); transition: 0.25s ease; }
+    .card:hover { transform: translateY(-6px); box-shadow: 0 18px 28px rgba(0,0,0,0.1); }
+    .project-image { height: 190px; display: grid; place-items: center; font-size: 46px; color: #fff; background: linear-gradient(135deg, var(--accent-color), var(--primary-color)); }
+    .project-info { padding: 20px; }
+    .project-info h3 { color: var(--dark-color); font-size: 20px; margin-bottom: 8px; }
+    .project-info p { color: var(--text-light); margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tag { font-size: 12px; background: #dcfce7; color: var(--primary-color); padding: 6px 10px; border-radius: 6px; }
+
+    /* Certifications */
+    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+    .cert { position: relative; text-align: center; padding: 26px; background: #fff; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); border-top: 4px solid var(--primary-color); }
+    .cert .icon { font-size: 44px; color: var(--primary-color); margin-bottom: 12px; }
+    .cert h3 { font-size: 18px; margin-bottom: 6px; color: var(--dark-color); }
+    .cert p { color: var(--text-light); font-size: 14px; }
+    .cert .date { display: block; margin-top: 8px; color: var(--primary-color); font-weight: 700; font-size: 13px; }
+
+    /* Skills */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+    .skill-card { background: #fff; border-radius: 12px; padding: 26px; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+    .skill-card h3 { font-size: 18px; color: var(--dark-color); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .skill-item { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; color: var(--text-light); }
+    .skill-item i { color: var(--primary-color); font-size: 14px; }
+
+    /* Contact */
+    .contact-wrap { display: flex; gap: 30px; align-items: flex-start; }
+    .contact-info { flex: 1; }
+    .contact-form { flex: 1; }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 12px 14px; border: 1px solid #e5e7eb; border-radius: 8px; font-size: 16px; outline: none; transition: 0.2s; }
+    .form-control:focus { border-color: var(--primary-color); box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.15); }
+    textarea.form-control { min-height: 140px; resize: vertical; }
+
+    /* Footer */
+    footer { background: var(--dark-color); color: #fff; padding: 50px 0 26px; margin-top: 60px; }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; align-items: start; }
+    .social a { width: 40px; height: 40px; border-radius: 999px; background: rgba(255,255,255,0.12); color: #fff; display: inline-grid; place-items: center; margin-right: 10px; transition: 0.2s; }
+    .social a:hover { background: var(--primary-color); transform: translateY(-2px); }
+    .copyright { text-align: center; color: rgba(255,255,255,0.8); padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.12); }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-inner { flex-direction: column; }
+      .hero-text, .hero-visual { width: 100%; }
+      .contact-wrap { flex-direction: column; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav { position: fixed; left: -100%; right: 0; top: 68px; height: calc(100vh - 68px); background: #fff; flex-direction: column; gap: 18px; align-items: center; justify-content: center; transition: left 0.25s ease; }
+      .nav.active { left: 0; }
+      .hamburger { display: block; }
+      .section { padding: 64px 0; }
+      .hero { padding: 120px 0 70px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-wrap">
+      <a href="#home" class="logo" aria-label="Go to home">
+        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1">
+              <stop offset="0" stop-color="#22c55e"/>
+              <stop offset="1" stop-color="#16a34a"/>
+            </linearGradient>
+          </defs>
+          <circle cx="32" cy="32" r="30" fill="url(#g)" />
+          <path d="M20 25 h20 v6 h-14 v6 h12 v6 h-18 z" fill="#fff" opacity="0.95" />
+          <rect x="22" y="43" width="6" height="6" fill="#fff" opacity="0.95" />
+        </svg>
+        <span class="logotype">Faisal<span>Latif</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Faisal Latif</h1>
+        <div class="tagline">Networking and Security Management Specialist</div>
+        <p>Final year student at LaSalle College with hands on experience in network infrastructure, cybersecurity, and server management. Passionate about building secure and efficient systems.</p>
+        <div class="cta">
+          <a href="#projects" class="btn">View Projects</a>
+          <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="tech-icon"><i class="fas fa-network-wired"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="section about">
+    <div class="container">
+      <div class="section-title">
+        <h2>About Me</h2>
+        <p>Focused on secure design, resilient operations, and practical problem solving</p>
+      </div>
+      <p>Hello. I am Faisal Latif based in Montreal. I design and implement secure network infrastructures with Windows Server and Cisco. My interests include PKI, VPN, and IPv6.</p>
+      <p>I enjoy labs that combine routing, identity, and defense in depth. Outside of class I explore tools for self hosting like Bitwarden and Nextcloud.</p>
+      <div class="chips" aria-label="Key skills">
+        <span class="chip">Windows Server 2022</span>
+        <span class="chip">DHCP and DNS</span>
+        <span class="chip">Active Directory</span>
+        <span class="chip">VPN and RRAS</span>
+        <span class="chip">Cybersecurity</span>
+        <span class="chip">Routing and Switching</span>
+        <span class="chip">Firewalls</span>
+        <span class="chip">TCP IP</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section id="projects" class="section projects">
+    <div class="container">
+      <div class="section-title">
+        <h2>My Projects</h2>
+        <p>Hands on work in networking and security</p>
+      </div>
+      <div class="projects-grid">
+        <article class="card">
+          <div class="project-image"><i class="fas fa-network-wired" aria-hidden="true"></i></div>
+          <div class="project-info">
+            <h3>Network Lab Setup</h3>
+            <p>Configured DHCP, DNS, and VPN in a virtual lab using Windows Server 2022 with client VMs.</p>
+            <div class="tags"><span class="tag">Windows Server</span><span class="tag">DHCP</span><span class="tag">DNS</span><span class="tag">VPN</span></div>
+            <a href="#contact" class="btn" aria-label="Ask for details about Network Lab Setup">View Details</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="project-image"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+          <div class="project-info">
+            <h3>Security Analysis</h3>
+            <p>Vulnerability scanning and risk assessment on a simulated network using standard tooling.</p>
+            <div class="tags"><span class="tag">Security</span><span class="tag">Vulnerability</span><span class="tag">Risk</span></div>
+            <a href="#contact" class="btn">View Details</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="project-image"><i class="fas fa-server" aria-hidden="true"></i></div>
+          <div class="project-info">
+            <h3>Server Deployment</h3>
+            <p>Installed and configured AD DS, DNS, DHCP, RRAS, NPS, and IIS with secure defaults.</p>
+            <div class="tags"><span class="tag">Active Directory</span><span class="tag">IIS</span><span class="tag">RRAS</span></div>
+            <a href="#contact" class="btn">View Details</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="project-image"><i class="fas fa-lock" aria-hidden="true"></i></div>
+          <div class="project-info">
+            <h3>Bitwarden Self Hosted</h3>
+            <p>Deployed Bitwarden on Ubuntu and secured access using Cloudflare Tunnel with TLS.</p>
+            <div class="tags"><span class="tag">Ubuntu</span><span class="tag">Cloudflare</span><span class="tag">Docker</span></div>
+            <a href="#contact" class="btn">View Details</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="project-image"><i class="fas fa-cloud" aria-hidden="true"></i></div>
+          <div class="project-info">
+            <h3>Nextcloud Setup</h3>
+            <p>Installed Nextcloud on Ubuntu 24.04 with reverse proxy and hardened HTTPS.</p>
+            <div class="tags"><span class="tag">Nextcloud</span><span class="tag">Nginx</span><span class="tag">TLS</span></div>
+            <a href="#contact" class="btn">View Details</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section id="certifications" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>My Certifications</h2>
+        <p>Industry recognized credentials in networking and security</p>
+      </div>
+      <div class="certs-grid">
+        <div class="cert">
+          <div class="icon"><i class="fas fa-shield-alt" aria-hidden="true"></i></div>
+          <h3><a href="https://www.credly.com/badges/dfd5e67c-cce2-4c30-a24a-ab8bee84f4d6" target="_blank" rel="noopener">Network Security</a></h3>
+          <p>College LaSalle</p>
+          <span class="date">Granted Jan 7, 2025</span>
+        </div>
+        <div class="cert">
+          <div class="icon"><i class="fas fa-route" aria-hidden="true"></i></div>
+          <h3><a href="https://www.credly.com/badges/6c0a0485-1053-4cce-8554-35ad72969a0c" target="_blank" rel="noopener">CCNAv7 Enterprise Networking, Security, and Automation</a></h3>
+          <p>College LaSalle</p>
+          <span class="date">Granted Nov 11, 2024</span>
+        </div>
+        <div class="cert">
+          <div class="icon"><i class="fas fa-wifi" aria-hidden="true"></i></div>
+          <h3><a href="https://www.credly.com/badges/51e86657-53e5-4ba1-8c8a-1f3fc6a57651" target="_blank" rel="noopener">CCNAv7 Switching, Routing, and Wireless Essentials</a></h3>
+          <p>College LaSalle</p>
+          <span class="date">Granted Aug 19, 2024</span>
+        </div>
+        <div class="cert">
+          <div class="icon"><i class="fas fa-ethernet" aria-hidden="true"></i></div>
+          <h3><a href="https://www.credly.com/badges/5667a7d6-922b-454f-b587-fb04920c1327" target="_blank" rel="noopener">CCNAv7 Introduction to Networks</a></h3>
+          <p>College LaSalle</p>
+          <span class="date">Granted May 15, 2024</span>
+        </div>
+        <div class="cert">
+          <div class="icon"><i class="fas fa-laptop-code" aria-hidden="true"></i></div>
+          <h3><a href="https://www.credly.com/badges/d9601974-b21d-41dd-b475-e48a8a311000" target="_blank" rel="noopener">IT Essentials PC Hardware and Software</a></h3>
+          <p>College LaSalle</p>
+          <span class="date">Granted Feb 20, 2024</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>My Skills</h2>
+        <p>Technical competencies across networking and security</p>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3><i class="fas fa-network-wired"></i> Networking</h3>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> TCP IP, OSI model, IPv4 and IPv6, subnetting</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Dynamic routing, VLANs, trunking, inter VLAN routing</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Wireless setup and security</div>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-shield-alt"></i> Security</h3>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Firewalls, IDS and IPS, VPN security</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Endpoint security, patching, hardening</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Encryption, hashing, TLS basics</div>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-server"></i> Systems</h3>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Windows Server 2019 and 2022</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> AD DS, DNS, DHCP, RRAS, NPS, IIS</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Linux basics for services and containers</div>
+        </div>
+        <div class="skill-card">
+          <h3><i class="fas fa-wrench"></i> Tools</h3>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> Packet Tracer, Wireshark</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> VMware Workstation, VirtualBox</div>
+          <div class="skill-item"><i class="fas fa-check-circle"></i> GitHub for lab notes and configs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Contact</h2>
+        <p>Based in Montreal. Open to internships and entry level roles</p>
+      </div>
+      <div class="contact-wrap">
+        <div class="contact-info">
+          <h3>Get in touch</h3>
+          <p>I would be happy to share project details, lab topologies, and configuration samples on request.</p>
+          <div class="skill-item"><i class="fas fa-envelope"></i> <a href="mailto:info@supermarcheverdun.com">info@supermarcheverdun.com</a></div>
+          <div class="skill-item"><i class="fas fa-phone"></i> <a href="tel:+15146237691">514 623 7691</a></div>
+          <div class="skill-item"><i class="fas fa-location-dot"></i> Montreal, QC</div>
+          <div class="social" style="margin-top:10px;">
+            <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          </div>
+        </div>
+        <form class="contact-form" action="https://formspree.io/f/yourid" method="POST">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" name="name" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" class="form-control" required></textarea>
+          </div>
+          <button class="btn" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Faisal Latif</h3>
+        <p>Networking and Security Management. Focus on Windows Server, PKI, and IPv6.</p>
+      </div>
+      <div>
+        <h4>Navigate</h4>
+        <nav aria-label="Footer">
+          <ul style="list-style:none; padding:0; margin:0;">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="copyright">&copy; <span id="year"></span> Faisal Latif. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('.nav');
+    hamburger.addEventListener('click', () => {
+      const expanded = hamburger.getAttribute('aria-expanded') === 'true';
+      hamburger.setAttribute('aria-expanded', String(!expanded));
+      hamburger.classList.toggle('active');
+      nav.classList.toggle('active');
+    });
+    nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      nav.classList.remove('active');
+      hamburger.setAttribute('aria-expanded', 'false');
+    }));
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
